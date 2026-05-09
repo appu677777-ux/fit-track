@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Health Activity</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            padding: 20px;
+            color: #111827;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            border: none;
+            background: #f3f4f6;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .title h2 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .title p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .form-box {
+            background: #f9fafb;
+            padding: 22px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 15px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #16a34a;
+            color: white;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .saved-data {
+            margin-top: 25px;
+        }
+
+        .data-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .data-card h3 {
+            color: #16a34a;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .data-card p {
+            margin: 7px 0;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+
+        /* ALERT */
+
+        .custom-alert {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 9999;
+        }
+
+        .custom-alert.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .alert-box {
+            width: 90%;
+            max-width: 320px;
+            background: white;
+            border-radius: 28px;
+            padding: 30px 20px;
+            text-align: center;
+            animation: popup 0.3s ease;
+        }
+
+        .alert-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: auto;
+            margin-bottom: 18px;
+        }
+
+        .alert-box h2 {
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .alert-box p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        @keyframes popup {
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="top">
+
+            <button class="back-btn" onclick="history.back()">
+                ←
+            </button>
+
+            <div class="title">
+                <h2>Add Activity</h2>
+                <p>Track your daily gym activities</p>
+            </div>
+
+        </div>
+
+        <div class="form-box">
+
+            <form id="healthForm">
+
+                <div class="input-group">
+                    <label>Push Ups</label>
+                    <input type="number" id="pushups" placeholder="Enter push ups">
+                </div>
+
+                <div class="input-group">
+                    <label>Pull Ups</label>
+                    <input type="number" id="pullups" placeholder="Enter pull ups">
+                </div>
+
+                <div class="input-group">
+                    <label>Warm Up</label>
+
+                    <select id="warm-attendance">
+                        <option value>Select Status</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Gym Attendance</label>
+
+                    <select id="attendance">
+                        <option value>Select Status</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Date</label>
+                    <input type="date" id="date">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Save Activity
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Success Alert -->
+
+        <div class="custom-alert" id="customAlert">
+
+            <div class="alert-box">
+
+                <div class="alert-icon">
+                    ✓
+                </div>
+
+                <h2>Success</h2>
+
+                <p>
+                    Activity data added successfully
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="saved-data" id="savedData"></div>
+
+    </div>
+
+    <script>
+
+        const healthForm = document.getElementById("healthForm");
+        const savedData = document.getElementById("savedData");
+
+        healthForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const pushups = document.getElementById("pushups").value;
+            const pullups = document.getElementById("pullups").value;
+
+            const warmAttendance =
+                document.getElementById("warm-attendance").value;
+
+            const attendance =
+                document.getElementById("attendance").value;
+
+            const date =
+                document.getElementById("date").value;
+
+            const activity = {
+                pushups,
+                pullups,
+                warmAttendance,
+                attendance,
+                date
+            };
+
+            let activities =
+                JSON.parse(localStorage.getItem("activities")) || [];
+
+            activities.unshift(activity);
+
+            localStorage.setItem(
+                "activities",
+                JSON.stringify(activities)
+            );
+
+            loadActivities();
+
+            healthForm.reset();
+
+            /* Success Alert */
+
+            showAlert();
+
+            /* Navigate After Delay */
+
+            setTimeout(() => {
+
+                window.location.href =
+                    "status.html";
+
+            }, 1500);
+
+        });
+
+        function loadActivities() {
+
+            const activities =
+                JSON.parse(localStorage.getItem("activities")) || [];
+
+            savedData.innerHTML = "";
+
+            activities.forEach((item, index) => {
+
+                savedData.innerHTML += `
+
+  <div class="data-card">
+
+    <h3>${item.date}</h3>
+
+    <p>💪 Push Ups : ${item.pushups}</p>
+
+    <p>🏋️ Pull Ups : ${item.pullups}</p>
+
+    <p>🔥 Warm Up : ${item.warmAttendance}</p>
+
+    <p>🏢 Gym Attendance : ${item.attendance}</p>
+
+    <div class="card-buttons">
+
+      <button
+        class="edit-btn"
+        onclick="editActivity(${index})"
+      >
+        ✏️ Edit
+      </button>
+
+      <button
+        class="delete-btn"
+        onclick="deleteActivity(${index})"
+      >
+        🗑 Delete
+      </button>
+
+    </div>
+
+  </div>
+
+`;
+
+            });
+
+        }
+
+        /* Delete */
+
+        function deleteActivity(index) {
+
+            let activities =
+                JSON.parse(localStorage.getItem("activities")) || [];
+
+            activities.splice(index, 1);
+
+            localStorage.setItem(
+                "activities",
+                JSON.stringify(activities)
+            );
+
+            loadActivities();
+
+        }
+
+        /* Edit */
+
+        function editActivity(index) {
+
+            let activities =
+                JSON.parse(localStorage.getItem("activities")) || [];
+
+            const item = activities[index];
+
+            document.getElementById("pushups").value =
+                item.pushups;
+
+            document.getElementById("pullups").value =
+                item.pullups;
+
+            document.getElementById("warm-attendance").value =
+                item.warmAttendance;
+
+            document.getElementById("attendance").value =
+                item.attendance;
+
+            document.getElementById("date").value =
+                item.date;
+
+            activities.splice(index, 1);
+
+            localStorage.setItem(
+                "activities",
+                JSON.stringify(activities)
+            );
+
+            loadActivities();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        /* ALERT FUNCTION */
+
+        function showAlert() {
+
+            const alertBox =
+                document.getElementById("customAlert");
+
+            alertBox.classList.add("show");
+
+        }
+
+        loadActivities();
+
+    </script>
+
+</body>
+
+</html>
